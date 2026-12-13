@@ -686,7 +686,9 @@ $.extend( $.validator, {
 		},
 
 		clean: function( selector ) {
-			return $( selector )[ 0 ];
+			return typeof selector === "string" ?
+				$( document ).find( selector )[ 0 ] :
+				$( selector )[ 0 ];
 		},
 
 		errors: function() {
@@ -1091,7 +1093,9 @@ $.extend( $.validator, {
 		},
 
 		findByName: function( name ) {
-			return $( this.currentForm ).find( "[name='" + this.escapeCssMeta( name ) + "']" );
+			return $( this.currentForm ).find( "[name]" ).filter( function() {
+				return this.name === name;
+			} );
 		},
 
 		getLength: function( value, element ) {

@@ -27,6 +27,7 @@ public class AuthenticateEndpoint : EndpointBaseAsync
     }
 
     [HttpPost("api/authenticate")]
+    [ValidateAntiForgeryToken]
     [SwaggerOperation(
         Summary = "Authenticates a user",
         Description = "Authenticates a user",
